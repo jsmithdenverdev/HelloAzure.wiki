@@ -48,4 +48,4 @@ Now that we've created a solution and a project for housing our functions it's t
     }
     ```
 
-Now that we have a function stubbed out we should commit it to source.
+After we have the function created and commited to source we need to [create the Azure resources](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-resources) to support it.
