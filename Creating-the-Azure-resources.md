@@ -1,47 +1,40 @@
 ## Creating the Azure resources
-Now that we have a solution and an Azure function it's time to create resources in Azure to support the function.
-This section assumes you are logged into your Azure account.
+Now that we have a .NET Core solution and an Azure function it's time to create resources in Azure to support the function.
 
-### Creating a Resource Group.
-A resource group is a collection of resources in Azure. We will group all of our resources under a group named "HelloAzureGroup"
+We will create the following
+* Azure Resource Group
+  * A resource group is a collection of resources in Azure. All the resources we manually create (and any resource dependencies that are automatically created) will be added to this group.
+* Function App
+  * A Function App allows us to group related functions together into one unit and manage deployments, resource sharing, and more.
+* API Management Service
+  * An API Management Service will allow us to put a facade in front of our Azure functions and call them via HTTP endpoints.
 
-1. Enter the **Create a resource group** wizard
-2. Under Subscription select "Free Trial" 
-3. Name the resource group "HelloAzureGroup"
-4. Set the region to whatever is appropriate
-4. Skip tags
+__Note__ We will be using several wizards in Azure to create these resources. I am only calling out configuration that you need to manually set or be aware of. Configuration not called out in steps below can be left in its default state.
+
+### Creating the Resource Group.
+1. Start the **Create a resource group** wizard
+3. Name the resource group `HelloAzureGroup`
 5. Confirm the details and create the group
 
 
 ### Creating a Function App
-A function app is a collection of serverless functions. We will add our `SayHello` function to the function app we create.
-
-1. Enter the "Function App" wizard
-2. Under Subscription select "Free Trial"
-3. Under Resource Group select "HelloAzureGroup"
-4. Name the function app "HelloAzureFunctions-<GUID>"
-    1. A function app must have a unique name across all of Azure
-5. Under Runtime stack select ".NET Core"
-6. Set the region to whatever is appropriate
-7. Leave all the details under Hosting to their defaults
-8. Skip Monitoring and Tags
-9. Confirm the details and create the function app
+1. Start the **Function App** wizard
+2. Under Subscription ensure _Free Trial_ is selected
+3. Under Resource Group ensure _HelloAzureGroup_ is selected.
+4. Name the function app `HelloAzureFunctions-<GUID>`
+    1. A function app must have a unique name
+5. Under Runtime stack ensure _.NET Core_ is selected
+6. Leave all the details under Hosting, Monitoring, and Tags to their defaults
+7. Confirm the details and create the function app
 
 ### Creating an API Management Service
-An API management service allows you to create API endpoints and expose your functions via those endpoints
+1. Start the **API Management Service** wizard
+2. Name the management service `HelloAzureAPI-<GUID>`
+    1. An API management service must have a unique name
+3. Under Subscription ensure _Free Trial_ is selected
+4. Under Resource Group ensure _HelloAzureGroup_ is selected
+5. Under the Organization Name enter `helloazure`
+6. Confirm your email under Administrator email
+7. Under Pricing tier ensure _Developer (No SLA)_ is selected
 
-1. Enter the "API Management Service" wizard
-2. Name the management service "HelloAzureAPI-<GUID>"
-    1. An API management service must have a unique name across all of Azure
-3. Under Subscription select "Free Trial"
-4. Under Resource Group select "HelloAzureGroup"
-5. Set the location to whatever is appropriate
-6. Under the Organization Name enter "helloazure"
-7. Confirm your email under Administrator email
-8. Under Pricing tier select "Developer (No SLA)"
-
-### Creating an API
-Once the API management service has been created we can create an API under it.
-
-1. Navigate to the created API management service.
-2. Select APIs
+Once we have created our resources we can either [manually](https://github.com/jsmithdenverdev/HelloAzure/wiki/Manually-deploying-Azure-functions) deploy our functions to them. Or we can setup a [CI/CD](https://github.com/jsmithdenverdev/HelloAzure/wiki/CI-CD-Setup) process to deploy the functions.  
