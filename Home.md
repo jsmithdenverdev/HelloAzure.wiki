@@ -4,25 +4,25 @@ This document details the process to create a new .NET Core solution with two pr
 
 ### Table of contents
 
-[Prerequisites](#prerequisites)
-[Source control setup](#source-control-setup)
-[Creating the solution](#creating-the-solution)
-[Creating an azure function](#creating-the-solution)
-[Creating the Azure resources](#creating-the-azure-resources)
-[Manually deploying the solution](#manually-deploying-the-solution)
-[Creating the CI/CD Pipeline](#creating-the-ci/cd-pipeline)
+* [Prerequisites](#prerequisites)
+* [Source control setup](#source-control-setup)
+* [Creating the solution](#creating-the-solution)
+* [Creating an azure function](#creating-the-solution)
+* [Creating the Azure resources](#creating-the-azure-resources)
+* [Manually deploying the solution](#manually-deploying-the-solution)
+* [Creating the CI/CD Pipeline](#creating-the-ci/cd-pipeline)
 
 
 ### Prerequisites
 1. A repo in source control (github, bitbucket, etc). 
-    a. While not completely required this will make building out the pipeline much easier. It is also suggested to use source control when working on software projects.
-    b. This document will assume that you have created a repository in your source control provider of choise.
-    c. This document assumes that you have cloned your repository locally and have configured a master and develop branch.
-    d. I named my repository HelloAzure. Feel free to name yours whatever you'd like.
+    1. While not completely required this will make building out the pipeline much easier. It is also suggested to use source control when working on software projects.
+    2. This document will assume that you have created a repository in your source control provider of choise.
+    3. This document assumes that you have cloned your repository locally and have configured a master and develop branch.
+    4. I named my repository HelloAzure. Feel free to name yours whatever you'd like.
 2. Some knowledge of the command line.
-    a. This document makes heavy use of the command line.
-    b. Shell commands are prefixed with `$`
-    c. Any commands that need to be run as root will be prefixed with `#`
+    1. This document makes heavy use of the command line.
+    2. Shell commands are prefixed with `$`
+    3. Any commands that need to be run as root will be prefixed with `#`
 3. The .NET Core SDK. The SDK can be downloaded [here](https://dotnet.microsoft.com/download). We will target .NET Core version 2.1 as this is LTS.
 4. The Azure Functions Core Tools. Instructions for downloading the tools can be found [here](https://docs.microsoft.com/en-us/azure/azure-functions/functions-run-local).
 
@@ -43,9 +43,9 @@ To create our .NET Core solution we will be using the `dotnet` cli which is incl
     2. The `-n HelloAzure` flag is the name of the solution
     3. The `-o .` flag is where to output the results of the create operation, in this case we want the output to go in our current directory.
 3. Create a new Azure Functions project `$ func init HelloAzure.Functions`
-    1. When prompted select `1` for a dotnet runtime.
+    1. When prompted choose the dotnet runtime.
     2. This creates our functions project and places it in a directory named `HelloAzure.Functions`. The name can be anything, I stuck with namespacing the project under the solution.
-    3. The azure core tools cli will `.` chars with `_` in the csproj file name resulting in `HelloAzure_Functions.csproj`.
+    3. The azure core tools cli will replace `.` chars with `_` in the csproj file name resulting in `HelloAzure_Functions.csproj`.
 4. Link the new project to the solution `$ dotnet sln add HelloAzure.Functions/HelloAzure_Functions.csproj`
     1. This will add a reference for this project to our solution.
 5. Create a new class library to contain business logic `$ dotnet new classlib -n HelloAzure.BusinessLogic`
@@ -54,8 +54,6 @@ To create our .NET Core solution we will be using the `dotnet` cli which is incl
 7. Rename the `Class1.cs` file in `HelloAzure.BusinessLogic/` to `GreetingService.cs` `$ mv HelloAzure.BusinessLogic/Class1.cs HelloAzure.BusinessLogic/GreetingService.cs`
 8. Replace the contents of `GreetingService.cs` with the following
     ```csharp
-    using System;
-
     namespace HelloAzure.BusinessLogic
     {
         public class GreetingService
@@ -85,6 +83,13 @@ If you followed the above steps correctly you should now have a project that is 
 |   +-- host.json
 |   +-- local.settings.json
 ```
+
+You should now commit those changes to your source control provider.
+1. Ensure you are still on develop
+2. Add the changes `$ git add HelloAzure.sln HelloAzure.BusinessLogic/ HelloAzure.Functions/`
+3. Commit the changes `$ git commit -m "Created a solution, a BusinessLogic assembly and a Functions assembly"`
+4. Push the changes to your origin `$ git push`
+
 
 ### Creating the Azure resources
 
