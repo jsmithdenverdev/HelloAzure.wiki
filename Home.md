@@ -9,5 +9,5 @@ This wiki details the process to create a new .NET Core solution with two projec
 * [Creating the solution](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-solution)
 * [Creating the Azure function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-function)
 * [Creating the Azure resources](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-resources)
-* [Manually deploying the solution]()
-* [Creating the CI/CD Pipeline]()
+* [Manually deploying Azure functions](https://github.com/jsmithdenverdev/HelloAzure/wiki/Manually-deploying-Azure-functions)
+* [Creating a CI/CD Pipeline](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-a-CI-CD-Pipeline)
