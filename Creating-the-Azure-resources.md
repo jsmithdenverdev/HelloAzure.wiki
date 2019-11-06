@@ -37,4 +37,4 @@ __Note__ We will be using several wizards in Azure to create these resources. I 
 6. Confirm your email under Administrator email
 7. Under Pricing tier ensure _Developer (No SLA)_ is selected
 
-Once we have created our resources we can either [manually](https://github.com/jsmithdenverdev/HelloAzure/wiki/Manually-deploying-Azure-functions) deploy our functions to them. Or we can setup a [CI/CD](https://github.com/jsmithdenverdev/HelloAzure/wiki/CI-CD-Setup) process to deploy the functions.  
+Once we have created our resources we can either [manually](https://github.com/jsmithdenverdev/HelloAzure/wiki/Manually-deploying-Azure-functions) deploy our functions, or setup a [CI/CD](https://github.com/jsmithdenverdev/HelloAzure/wiki/CI-CD-Setup) process to deploy them.  
