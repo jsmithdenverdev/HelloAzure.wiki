@@ -21,10 +21,12 @@ This document details the process to create a new .NET Core solution with two pr
     4. I named my repository HelloAzure. Feel free to name yours whatever you'd like.
 2. Some knowledge of the command line.
     1. This document makes heavy use of the command line.
-    2. Shell commands are prefixed with `$`
-    3. Any commands that need to be run as root will be prefixed with `#`
+    2. Shell commands are prefixed with `$`.
+    3. Any commands that need to be run as root will be prefixed with `#`.
 3. The .NET Core SDK. The SDK can be downloaded [here](https://dotnet.microsoft.com/download). We will target .NET Core version 2.1 as this is LTS.
 4. The Azure Functions Core Tools. Instructions for downloading the tools can be found [here](https://docs.microsoft.com/en-us/azure/azure-functions/functions-run-local).
+5. An Azure account. Sign up [here](https://azure.microsoft.com/en-us/free/). We will be using the free tier.
+6. An Azure dev-ops account. Sign up [here](https://azure.microsoft.com/en-us/services/devops/).
 
 
 ### Source control setup
@@ -91,6 +93,59 @@ You should now commit those changes to your source control provider.
 4. Push the changes to your origin `$ git push`
 
 You may browse my commit [here](https://github.com/jsmithdenverdev/HelloAzure/tree/ede369eb2c19ee4175ab2bb35bf085879072d72d)
+
+
+### Creating an azure function
+Now that we've created a solution and a project for housing our functions it's time to create a function.
+
+1. Change directories into the functions project `$ cd HelloAzure.Functions`
+2. Create a new function `$ func new`
+    1. When prompted select Http Trigger
+    2. Name the function `SayHello`
+3. Add a reference to our BusinessLogic class library `$ dotnet add reference ../HelloAzure.BusinessLogic/HelloAzure.BusinessLogic.csproj`
+4. Modify the `SayHello` function to use the `GreeterService` from `HelloAzure.BusinessLogic/`
+    ```csharp
+    using System;
+    using System.IO;
+    using System.Threading.Tasks;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.Azure.WebJobs;
+    using Microsoft.Azure.WebJobs.Extensions.Http;
+    using Microsoft.AspNetCore.Http;
+    using Microsoft.Extensions.Logging;
+    using Newtonsoft.Json;
+    using HelloAzure.BusinessLogic;
+    
+    namespace HelloAzure.Functions
+    {
+        public static class SayHello
+        {
+            [FunctionName("SayHello")]
+            public static async Task<IActionResult> Run(
+                [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)] HttpRequest req,
+                ILogger log)
+            {
+                GreetingService greetingService = new GreetingService();
+                log.LogInformation("C# HTTP trigger function processed a request.");
+    
+                string name = req.Query["name"];
+    
+                string requestBody = await new StreamReader(req.Body).ReadToEndAsync();
+                dynamic data = JsonConvert.DeserializeObject(requestBody);
+                name = name ?? data?.name;
+    
+                if (name != null) {
+                    string greeting = greetingService.GetGreeting(name);
+                    return (ActionResult)new OkObjectResult(greeting);
+                }
+    
+                return new BadRequestObjectResult("Please pass a name on the query string or in the request body");
+            }
+        }
+    }
+    ```
+
+Now that we have a function stubbed out we should commit it to source.
 
 ### Creating the Azure resources
 
