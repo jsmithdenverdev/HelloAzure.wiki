@@ -54,4 +54,4 @@ You should now commit those changes to your source control provider.
 3. Commit the changes `$ git commit -m "Created a solution, a BusinessLogic assembly and a Functions assembly"`
 4. Push the changes to your origin `$ git push`
 
-Once the solution is setup and pushed to source we can [create the azure function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-function)
+Once the solution is setup and pushed to source we can [create the azure function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-function).
