@@ -1,40 +1,34 @@
-## Creating the Azure resources
-Now that we have a .NET Core solution and an Azure function it's time to create resources in Azure to support the function.
+## Introduction
+In this section we will be creating resources in Azure that will be used to run the `SayHello` Azure Function we created in our `HelloAzure.Functions` project.
 
-We will create the following
-* Azure Resource Group
-  * A resource group is a collection of resources in Azure. All the resources we manually create (and any resource dependencies that are automatically created) will be added to this group.
-* Function App
-  * A Function App allows us to group related functions together into one unit and manage deployments, resource sharing, and more.
-* API Management Service
-  * An API Management Service will allow us to put a facade in front of our Azure functions and call them via HTTP endpoints.
+## Prerequisites
+A Microsoft Azure account. Sign up for an account [here](https://azure.microsoft.com/en-us/free/). I am using the free tier of azure.
 
-__Note__ We will be using several wizards in Azure to create these resources. I am only calling out configuration that you need to manually set or be aware of. Configuration not called out in steps below can be left in its default state.
+## Creating the Azure Function resources
+We will be creating a few resource in Azure to facilitate execution of the `SayHello` Azure Function.
 
-### Creating the Resource Group.
-1. Start the **Create a resource group** wizard
-3. Name the resource group `HelloAzureGroup`
-5. Confirm the details and create the group
+- Azure Resource Group
+    - A resource group is a collection of resources in Azure. All the resources we manually create (and any resource dependencies that are automatically created) will be added to this group.
+- Function App
+    - A Function App allows us to group related functions together into one unit and manage deployments, resource sharing, and more.
 
+### Creating an Azure Resource Group
+1. Login to the Azure portal if you are not yet logged in.
+2. Navigate to the Resource Groups list and click on _Create resource group_.
+    ![](https://i.imgur.com/ycT8jMA.png)
+3. In the Create a resource group wizard ensure you have selected **Free Trial** under _Subscription_.
+4. Under _Resource group_ name your group `HelloAzureGroup`.
+    ![](https://i.imgur.com/LoRnlTX.png)
+5. Skip tags and move on to _Review + create_.
+6. Ensure the resource group details are correct and Click on _Create_.
+    ![](https://i.imgur.com/8GwLZYa.png) 
+7. Back on the Resource groups list you should now have a new Resource group named `HelloAzureGroup`
+    ![](https://i.imgur.com/qpxFbIq.png) 
 
 ### Creating a Function App
-1. Start the **Function App** wizard
-2. Under Subscription ensure _Free Trial_ is selected
-3. Under Resource Group ensure _HelloAzureGroup_ is selected.
-4. Name the function app `HelloAzureFunctions-<GUID>`
-    1. A function app must have a unique name
-5. Under Runtime stack ensure _.NET Core_ is selected
-6. Leave all the details under Hosting, Monitoring, and Tags to their defaults
-7. Confirm the details and create the function app
+TODO
 
-### Creating an API Management Service
-1. Start the **API Management Service** wizard
-2. Name the management service `HelloAzureAPI-<GUID>`
-    1. An API management service must have a unique name
-3. Under Subscription ensure _Free Trial_ is selected
-4. Under Resource Group ensure _HelloAzureGroup_ is selected
-5. Under the Organization Name enter `helloazure`
-6. Confirm your email under Administrator email
-7. Under Pricing tier ensure _Developer (No SLA)_ is selected
+## Recap
+TODO
 
-Once we have created our resources we can either [manually](https://github.com/jsmithdenverdev/HelloAzure/wiki/Manually-deploying-Azure-functions) deploy our functions, or setup a [CI/CD](https://github.com/jsmithdenverdev/HelloAzure/wiki/CI-CD-Setup) process to deploy them.  
+
