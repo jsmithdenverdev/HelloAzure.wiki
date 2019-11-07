@@ -56,7 +56,7 @@ This wiki assumes that you have created a repository in a source control provide
     $ dotnet sln add HelloAzure.BusinessLogic/HelloAzure.BusinessLogic.csproj
     ```
 
-### Final touches - Adding some "business logic" logic to the BusinessLogic library
+### Adding some "business logic" logic to the BusinessLogic library
 The BusinessLogic repository is stubbed out with an empty class named `Class1.cs`. We need to rename it and give it some actual business logic to handle.
 
 1. Change directories into the BusinessLogic project
@@ -81,7 +81,7 @@ The BusinessLogic repository is stubbed out with an empty class named `Class1.cs
     }
     ```
 
-### Recap
+## Recap
 In this section we created the following.
 
 - A .NET Core solution.
