@@ -6,7 +6,7 @@ This wiki details the process to create a new .NET Core solution with two projec
 
 * [Prerequisites](https://github.com/jsmithdenverdev/HelloAzure/wiki/Prerequisites)
 * [Source control setup](https://github.com/jsmithdenverdev/HelloAzure/wiki/Source-control-setup)
-* [Creating the solution](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-solution)
+* [Creating the .NET Core Solution](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-.NET-Core-Solution)
 * [Creating the Azure function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-function)
 * [Creating the Azure resources](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-resources)
 * [Manually deploying Azure functions](https://github.com/jsmithdenverdev/HelloAzure/wiki/Manually-deploying-Azure-functions)
