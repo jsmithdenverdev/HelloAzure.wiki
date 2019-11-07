@@ -111,4 +111,4 @@ If you followed all the above steps you should have a project structure that loo
 
 This would be a good time to commit the changes you've made to source.
 
-The next step is to [create the Azure Function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-function).
+The next step is to [create the Azure Function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-Function).
