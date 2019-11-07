@@ -93,7 +93,7 @@ This wiki assumes that you have created a repository in a source control provide
 
 
 ## Recap
-In this section we added an Azure Function to our `HelloAzure.Functions` project. We added a reference to our `HelloAzure.BusinessLogic` class library. And finally we added some sample business logic to illustrate how you might add logic to a function.
+In this section we added an Azure Function to our `HelloAzure.Functions` project. We added a reference to our `HelloAzure.BusinessLogic` class library. And finally we added some contrived business logic to illustrate how you might add logic to a function.
 
 This would be a good time to commit the changes you've made to source.
 
