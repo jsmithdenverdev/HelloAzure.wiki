@@ -13,7 +13,7 @@ This wiki assumes that you have created a repository in a source control provide
 ## Creating the .NET Core Solution
 1. Change directories into your locally cloned repository. 
     ```sh
-    $ cd ~/code/HelloAzure
+    $ cd ~/code/HelloAzure/
     ```
 2. Create a new .NET Core solution.
     ```sh
