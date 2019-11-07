@@ -97,4 +97,4 @@ In this section we added an Azure Function to our `HelloAzure.Functions` project
 
 This would be a good time to commit the changes you've made to source.
 
-The next step is to [create Azure Function resources in the Azure portal](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-resources).
+The next step is [creating Azure Function resources](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-Function-resources).
