@@ -91,13 +91,70 @@ An Azure Devops account. Sign up for an account [here](https://azure.microsoft.c
         4. The last step uses the `PublishBuildArtifacts` task to publish the build artifacts archive in a spot that our release pipeline can look for it.
 10. Once you are happy with the `azure-pipeline.yml` file click on _Save and run_
     ![](https://i.imgur.com/9vVjka5.png)
-11. In the _Save and run_ dialog enter a commit message and choose a branch to commit the file to. In my case I just went with `master`.
+11. In the _Save and run_ pane enter a commit message and choose a branch to commit the file to. In my case I just went with `master`.
     1. This will add the `azure-pipelines.yml` file to the root of your repo and commit the change.
 12. The build will now attempt to run.
     1. If you get build failures verify that the branch you commited the `azure-pipelines-yml` file to is a branch that has your solution in it.
 
 ## Create a release pipeline
-Todo
+1. Login to the Azure Devops portal if you have not yet already.
+2. Navigate to your **Hello Azure** project.
+3. Click on _Pipelines_.
+4. Click on _Releases_.
+5. Click on _New pipeline_.
+6. In the _Select a template_ pane select _Or start with an Empty job_.
+    ![](https://i.imgur.com/gAOGtne.png)
+
+### Adding a Stage
+1. The _Stage_ pane will open after selecting _Org start with an Empty job_.
+2. In the _Stage_ pane under _Stage name_ enter `Dev`.
+    ![](https://i.imgur.com/gct6sde.png)
+3. Close the _Stage_ dilog.
+
+### Adding an Artifact
+1. Click on _Add an artifact_.
+    ![](https://i.imgur.com/EQQKmfQ.png)
+2. In the _Add an artifact_ pane ensure _Source type_ is set to **Build**.
+3. Ensure _Project_ is set to **Hello Azure**.
+4. Under _Source (build pipeline)_ select **HelloAzure**.
+    ![](https://i.imgur.com/cRjhRCH.png)
+5. Click on Add
+    ![](https://i.imgur.com/meEiM5D.png)
+6. Click on _Continuous deployment trigger_
+    ![](https://i.imgur.com/8gLMVCH.png)
+7. In the _Continuous deployment trigger_ pane toggle the switch for _Continuous deployment trigger_.
+8. Under _Build branch filters_ select the branch you'd like to run on.
+    ![](https://i.imgur.com/T3cV93k.png)
+    
+
+### Adding tasks to the Stage
+1. Click on _1 job, 0 task_ under the _Dev_ Stage.
+    ![](https://i.imgur.com/t1Mnn22.png)
+2. In the _Tasks_ list click the _+_ icon on the _Agent job_ list item.
+    ![](https://i.imgur.com/AjboFcj.png)
+3. In the _Add tasks_ pane search for **Azure Functions**.
+4. Click _Add_ on the **Azure Functions** task.
+    ![](https://i.imgur.com/JxxLFHk.png)
+
+### Configure the _Azure Function App Deploy_ task
+1. In the configuration pane under _Azure subscription_ select your **Free Trial** subscription.
+    ![](https://i.imgur.com/wxTTEBs.png)
+    1. Click on Authorize
+2. Under _App type_ select **Function App on Windows**
+3. Under _App name_ select your Function App name.
+    ![](https://i.imgur.com/8ZNnR4D.png)
+4. Under _Package or folder_ ensure the value is set to `$(System.DefaultWorkingDirectory)/**/*.zip`.
+5. Click on _Save_ in the menu-bar.
+    ![](https://i.imgur.com/dCiyYJU.png)
+6. Click on _Create release_ in the menu-bar.
+    ![](https://i.imgur.com/vvRrUE2.png)
+7. Follow the steps in the _Create release_ pane.
+8. Navigate back to the pipeline details page and click on _Deploy_ under dev.
+    ![](https://i.imgur.com/6LEXG7B.png)
+9. Follow the steps in the _Deploy_ pane.
+10. Your deployment will now be queued.
+
+
 
 ## Recap
-Todo
+In this section we setup a CI/CD process in Azure devops. We created a build pipeline that will automatically build our project. We then created a release pipeline that will take those build artifacts and automatically deploy them to our Function App.
