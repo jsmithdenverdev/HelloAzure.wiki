@@ -57,7 +57,7 @@ This wiki assumes that you have created a repository in a source control provide
     ```
 
 ### Adding some "business logic" logic to the BusinessLogic library
-The BusinessLogic repository is stubbed out with an empty class named `Class1.cs`. We need to rename it and give it some actual business logic to handle.
+The BusinessLogic class library is stubbed out with an empty class named `Class1.cs`. We need to rename it and give it some actual business logic to handle.
 
 1. Change directories into the BusinessLogic project
     ```sh
