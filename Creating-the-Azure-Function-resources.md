@@ -26,9 +26,27 @@ We will be creating a few resource in Azure to facilitate execution of the `SayH
     ![](https://i.imgur.com/qpxFbIq.png) 
 
 ### Creating a Function App
-TODO
+1. Login to the Azure portal if you are not yet logged in.
+2. Navigate to the Function Apps list and click on _Create undefined_
+    ![](https://i.imgur.com/aWMB9vj.png)
+3. In the Function App wizard ensure you have selected **Free Trial** under _Subscription_.
+4. Under _Resource Group_ select **HelloAzureGroup**
+    ![](https://i.imgur.com/CuI0Btv.png)
+5. Under _Function App name_ name your function app `HelloAzureFunctionApp-<GUID>`
+    ![](https://i.imgur.com/0ureBJW.png)
+    1. A function app in Azure must have a unique name, which is why we postfix the name with a GUID.
+6. Under _Publish_ ensure **Code** is selected.
+7. Under _Runtime stack_ select **.NET Core**.
+    ![](https://i.imgur.com/bK6iy45.png)
+8. Select whatever region is appropriate for you (I selected **Central US**).
+9. You may skip Hosting, Monitoring, and Tags.
+10. Ensure your function app details are correct and click on _Create_.
+    ![](https://i.imgur.com/opb9vDz.png)
+11. Back on the Function App list you should now have a new Function app named `HelloAzureFunctionApp-<GUID>`
+    ![](https://i.imgur.com/hwNTjWt.png) 
 
 ## Recap
-TODO
+In this section we created resources in Azure that will be used to run the `SayHello` Azure Function. We created an Azure Resource Group to contain the resources we create, and resource dependencies that are automatically created. We also created a Function App to deploy our function project to.
 
+The next step is [deploying the Azure Function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Deploying-the-Azure-Function).
 
