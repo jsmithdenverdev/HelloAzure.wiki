@@ -1,5 +1,5 @@
 ## Introduction
-In this section we will be creating an Azure Function in our `HelloAzure.Functions` project. We will add an assembly reference to `HelloAzure.BusinessLogic`. And we will reference our `GreetingService` class in the function we create.
+In this section we will be creating an Azure Function in our `HelloAzure.Functions` project. We will add an assembly reference to `HelloAzure.BusinessLogic` in order to add some contrived business logic. Finally we will run the function project locally in order to verify the function works as expected.
 
 ## Prerequisites
 To create the Azure Function we will be using the azure-functions-core-tools cli. Instructions for installing the CLI can be found [here](https://github.com/Azure/azure-functions-core-tools#installing). To add an assembly reference from our BusinessLogic assembly we'll use the dotnet cli which is included in the .NET Core SDK. We will be using version 2.1 of the SDK. The SDK installer can be found [here](https://dotnet.microsoft.com/download). 
@@ -91,9 +91,24 @@ This wiki assumes that you have created a repository in a source control provide
     2. Next we instantiated an instance of the `GreetingService`.
     3. Finally we modified the return logic to generate a greeting using our `GreetingService` instead of using a hard-coded string.
 
+## Running the function locally
+1. From your `HelloAzure.Functions/` directory start the function project.
+    ```sh
+    $ func start --build
+    ```
+    1. This will build the functions project and start it.
+    2. The `--build` flag is needed since this is a .NET Core functions project and it must be built.
+    3. This will start an HTTP Server and point your functions to it.
+    4. You should see output containing the following.
+        ```sh
+        Http Functions:
+
+    	SayHello: [GET,POST] http://localhost:7071/api/SayHello
+        ```
+2. If you visit the URL above in a browser and add a query string parameter for `name` you should see a response with the message `Hello, <name>`. If you do then congrats! Your function is working.
 
 ## Recap
-In this section we added an Azure Function to our `HelloAzure.Functions` project. We added a reference to our `HelloAzure.BusinessLogic` class library. And finally we added some contrived business logic to illustrate how you might add logic to a function.
+In this section we added an Azure Function to our `HelloAzure.Functions` project. We added a reference to our `HelloAzure.BusinessLogic` class library in order to add some contrived business logic to illustrate how you might add logic to a function. Finally we ran our function project locally in order to verify the function works.
 
 This would be a good time to commit the changes you've made to source.
 
