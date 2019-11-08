@@ -72,7 +72,7 @@ An Azure Devops account. Sign up for an account [here](https://azure.microsoft.c
             2. We specify the `HelloAzure.Functions` project as the one to publish.
             3. We set `publishWebProjects` to `false` to prevent the dotnet cli from throwing an exception while it looks for web projects.
             4. We set `modifyOutputPath` to false in order to keep the output directory flat. This will be an important piece to publishing. 
-            5. If `modifyOutputPath` is set to true we will get get a `publish_output` that looks like the following.
+            If `modifyOutputPath` is set to true we will get get a `publish_output` that looks like the following.
                 ```
                 .
                 +-- publish_output/
@@ -80,13 +80,13 @@ An Azure Devops account. Sign up for an account [here](https://azure.microsoft.c
                 |       +-- ... published files
                 
                 ```
-            6. We want an output that looks like the following.
+                We want an output that looks like the following.
                 ```
                 .
                 +-- publish_output/
                 |   +-- ... published files
                 ```
-            7. We will run a step to archive the file so we set `zipAfterPublishing` to `false`.
+            7. We will be running a separate step to archive the `publish_output` directory so we set `zipAfterPublishing` to `false`.
         3. The third step uses the `ArchiveFiles` task to turn `publish_output` into an archive that has the name of the build.
         4. The last step uses the `PublishBuildArtifacts` task to publish the build artifacts archive in a spot that our release pipeline can look for it.
 10. Once you are happy with the `azure-pipeline.yml` file click on _Save and run_
