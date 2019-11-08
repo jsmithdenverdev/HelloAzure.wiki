@@ -18,7 +18,7 @@ The sections follow the order laid out below, but theoretically could be read ou
 ## Table of contents
 
 * [Creating the .NET Core Solution](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-.NET-Core-Solution)
-* [Creating the Azure function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-Function)
+* [Creating the Azure Function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-Function)
 * [Creating the Azure Function resources](https://github.com/jsmithdenverdev/HelloAzure/wiki/Creating-the-Azure-Function-resources)
-* [Deploying the deploying Azure Function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Deploying-the-Azure-Function)
+* [Deploying the Azure Function](https://github.com/jsmithdenverdev/HelloAzure/wiki/Deploying-the-Azure-Function)
 * [Automate the function deployment with a CI CD pipeline](https://github.com/jsmithdenverdev/HelloAzure/wiki/Automate-the-function-deployment-with-a-CI-CD-pipeline)
