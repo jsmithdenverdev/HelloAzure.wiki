@@ -109,7 +109,7 @@ An Azure Devops account. Sign up for an account [here](https://azure.microsoft.c
 1. The _Stage_ pane will open after selecting _Or start with an Empty job_.
 2. In the _Stage_ pane under _Stage name_ enter `Dev`.
     ![](https://i.imgur.com/gct6sde.png)
-3. Close the _Stage_ dilog.
+3. Close the _Stage_ pane.
 
 ### Adding an Artifact
 1. Click on _Add an artifact_.
