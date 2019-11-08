@@ -15,7 +15,7 @@ To publish your function project to a Function App you must login with the Azure
 
 1. In any directory login to the Azure CLI
     ```sh
-    az login
+    $ az login
     ```
 2. This will launch a login process in your default browser. Login to Azure to continue.
 
