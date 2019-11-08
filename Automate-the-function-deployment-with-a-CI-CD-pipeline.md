@@ -106,7 +106,7 @@ An Azure Devops account. Sign up for an account [here](https://azure.microsoft.c
     ![](https://i.imgur.com/gAOGtne.png)
 
 ### Adding a Stage
-1. The _Stage_ pane will open after selecting _Org start with an Empty job_.
+1. The _Stage_ pane will open after selecting _Or start with an Empty job_.
 2. In the _Stage_ pane under _Stage name_ enter `Dev`.
     ![](https://i.imgur.com/gct6sde.png)
 3. Close the _Stage_ dilog.
